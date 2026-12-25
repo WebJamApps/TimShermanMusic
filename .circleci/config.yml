@@ -74,9 +74,8 @@ jobs:
           path: coverage
       - run:
           name: Smoketest - clean install without devDependencies
-          command: |
-            rm -rf node_modules package-lock.json
-            npm install --omit=dev
+          no_output_timeout: 20m
+          command: npm ci --omit=dev
 
   # Deploy to Cloudflare Pages — ONLY from `main`, only after `build` (tests)
   # passes. Mirrors the web-jam-tools#130 pattern (CI as the single deploy
